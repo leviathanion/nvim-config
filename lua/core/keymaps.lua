@@ -129,7 +129,7 @@ nmap("<leader>tr", "<Cmd>ToggleTermSetName<CR>", "rename terminal")
 nmap("<leader>ts", "<Cmd>TermSelect<CR>", "select terminal")
 
 -- project git
-nmap("<leader>go", "<Cmd>DiffviewOpen<CR>", "open git changes")
+nmap("<leader>go", "<Cmd>DiffviewOpen HEAD<CR>", "比较 HEAD 与工作树（右侧可用 LSP）")
 nmap("<leader>gq", "<Cmd>DiffviewClose<CR>", "close git changes")
 nmap("<leader>ge", "<Cmd>DiffviewFocusFiles<CR>", "focus changed files")
 nmap("<leader>gt", "<Cmd>DiffviewToggleFiles<CR>", "toggle changed files")
