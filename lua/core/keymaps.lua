@@ -13,6 +13,7 @@ end
 
 -- file tree
 nmap("<A-m>", "<Cmd>NvimTreeToggle<CR>", "toggle file tree")
+nmap("<leader>fe", "<Cmd>NvimTreeFindFile<CR>", "在文件树定位当前文件")
 
 -- telescope
 nmap("<leader>ff", function()
@@ -52,12 +53,16 @@ nmap("<leader>fb", function()
   require("telescope.builtin").buffers()
 end, "buffers")
 nmap("<leader>fm", function()
-  require("telescope.builtin").lsp_dynamic_workspace_symbols({ symbols = { "method" } })
-end, "find workspace methods")
+  require("telescope.builtin").lsp_dynamic_workspace_symbols()
+end, "搜索项目符号")
+nmap("<leader>fc", function()
+  require("telescope.builtin").lsp_dynamic_workspace_symbols({
+    symbols = { "class", "interface", "enum" },
+  })
+end, "搜索项目类型")
 nmap("<leader>fn", function()
   require("telescope").extensions.notify.notify()
 end, "notify history")
-nmap("<leader>fc", "<Cmd>NvimTreeFindFile<CR>", "reveal current file")
 
 -- windows
 nmap("<C-h>", "<C-w>h", "focus left window")
