@@ -17,6 +17,7 @@ function M.config()
     { "<leader>lf", group = "format" },
     { "<leader>lg", group = "goto" },
     { "<leader>lq", group = "diagnostics" },
+    { "<leader>m", group = "多光标" },
     { "<leader>o", group = "open" },
     { "<leader>s", group = "split" },
     { "<leader>t", group = "terminal" },

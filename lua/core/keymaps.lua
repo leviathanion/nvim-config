@@ -64,6 +64,11 @@ nmap("<leader>fn", function()
   require("telescope").extensions.notify.notify()
 end, "notify history")
 
+-- <C-l> 用于切换窗口，单独保留清除多光标的操作（:h mcursor-clear）。
+nmap("<leader>mc", function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, "清除多光标")
+
 -- windows
 nmap("<C-h>", "<C-w>h", "focus left window")
 nmap("<C-j>", "<C-w>j", "focus lower window")
