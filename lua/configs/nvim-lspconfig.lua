@@ -31,9 +31,8 @@ function M.config()
   vim.diagnostic.config({
     virtual_lines = {
       current_line = true,
+      overflow = "wrap",
     },
-    -- 在插入模式下是否显示诊断？不要
-    update_in_insert = false,
   })
   vim.lsp.enable(servers)
 end
