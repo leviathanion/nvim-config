@@ -29,7 +29,7 @@ function M.config()
   end
 
   local function apply_parser_mirror()
-    if not user_settings.global_options.useMirror then
+    if not user_settings.useMirror then
       return
     end
 
@@ -39,7 +39,7 @@ function M.config()
         install_info.url = install_info.url:gsub(
           "^https://github%.com/",
           function()
-            return user_settings.global_options.mirrorURL
+            return user_settings.mirrorURL
           end
         )
       end
