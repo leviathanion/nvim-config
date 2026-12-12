@@ -24,7 +24,7 @@ function M.project_root()
         consider(client.config.root_dir)
         for _, folder in ipairs(client.workspace_folders or {}) do
             if type(folder.uri) == "string" and folder.uri:match("^file:") then
-                consider(vim.uri_to_fname(folder.uri))
+                consider(vim.uri.to_fname(folder.uri))
             end
         end
     end
