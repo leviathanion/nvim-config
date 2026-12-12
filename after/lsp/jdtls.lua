@@ -113,9 +113,10 @@ local function start_jdtls(dispatchers, config)
   })
 end
 
-local function on_attach(_, bufnr)
+local function on_attach(client, bufnr)
   -- java.inlayHints.* 默认只为字面量参数下发 hint，客户端要显式开启才会渲染。
   vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+  require("configs.jdtls-symbols").attach(client, bufnr)
 end
 
 return {
