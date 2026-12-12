@@ -8,6 +8,9 @@ function M.config()
   end
 
   nvim_tree.setup({
+    -- 关闭 netrw 劫持后，仍需 disable_netrw 才会自动打开目录。
+    disable_netrw = true,
+    hijack_netrw = false,
     renderer = {
       group_empty = true,
     },
