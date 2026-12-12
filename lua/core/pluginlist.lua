@@ -1,3 +1,9 @@
+local function configure(name)
+  return function()
+    require("configs." .. name).config()
+  end
+end
+
 local pluginlist = {
   {
     "navarasu/onedark.nvim",
@@ -16,9 +22,7 @@ local pluginlist = {
         url = "https://codeberg.org/mfussenegger/nvim-jdtls.git",
       },
     },
-    config = function()
-      require("configs.nvim-lspconfig").config()
-    end,
+    config = configure("nvim-lspconfig"),
   },
 
   {
@@ -30,9 +34,7 @@ local pluginlist = {
   {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPre", "BufNewFile" },
-    config = function()
-      require("configs.gitsigns").config()
-    end,
+    config = configure("gitsigns"),
   },
 
   {
@@ -47,16 +49,12 @@ local pluginlist = {
     dependencies = {
       { "nvim-tree/nvim-web-devicons" },
     },
-    config = function()
-      require("configs.diffview").config()
-    end,
+    config = configure("diffview"),
   },
 
   {
     "goolord/alpha-nvim",
-    config = function()
-      require("configs.alpha").config()
-    end,
+    config = configure("alpha"),
   },
 
   -- 非功能依赖而是顺序保证：mason.setup() 必须先于 vim.lsp.enable() 运行，
@@ -64,9 +62,7 @@ local pluginlist = {
   -- 因此它随 nvim-lspconfig（lazy=false）常驻加载，无需也不能懒加载。
   {
     "mason-org/mason.nvim",
-    config = function()
-      require("configs.mason").config()
-    end,
+    config = configure("mason"),
   },
 
   -- 快捷键展示
@@ -74,12 +70,10 @@ local pluginlist = {
     "folke/which-key.nvim",
     event = "VeryLazy",
     dependencies = {
-      { "nvim-mini/mini.icons", opts = {} },
+      { "nvim-mini/mini.icons", config = configure("mini-icons") },
       { "nvim-tree/nvim-web-devicons" },
     },
-    config = function()
-      require("configs.which-key").config()
-    end,
+    config = configure("which-key"),
   },
 
   -- Explicit notifications; ordinary messages stay in Neovim's native UI.
@@ -89,9 +83,7 @@ local pluginlist = {
     dependencies = {
       { "nvim-tree/nvim-web-devicons" },
     },
-    config = function()
-      require("configs.nvim-notify").config()
-    end,
+    config = configure("nvim-notify"),
   },
 
   -- bufferline
@@ -101,9 +93,7 @@ local pluginlist = {
     dependencies = {
       { "nvim-tree/nvim-web-devicons" },
     },
-    config = function()
-      require("configs.bufferline").config()
-    end,
+    config = configure("bufferline"),
   },
 
   -- status line
@@ -114,9 +104,7 @@ local pluginlist = {
       { "nvim-tree/nvim-web-devicons" },
       { "lewis6991/gitsigns.nvim" },
     },
-    config = function()
-      require("configs.lualine").config()
-    end,
+    config = configure("lualine"),
   },
 
   -- file tree
@@ -124,18 +112,14 @@ local pluginlist = {
     "nvim-tree/nvim-tree.lua",
     lazy = false,
     cmd = { "NvimTreeToggle", "NvimTreeFindFile", "NvimTreeFocus" },
-    config = function()
-      require("configs.nvim-tree").config()
-    end,
+    config = configure("nvim-tree"),
   },
 
   -- tagbar
   {
     "stevearc/aerial.nvim",
     cmd = { "AerialToggle" },
-    config = function()
-      require("configs.aerial").config()
-    end,
+    config = configure("aerial"),
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
       "nvim-tree/nvim-web-devicons",
@@ -146,9 +130,7 @@ local pluginlist = {
   {
     "akinsho/toggleterm.nvim",
     event = "VeryLazy",
-    config = function()
-      require("configs.toggleterm").config()
-    end,
+    config = configure("toggleterm"),
   },
 
   -- treesitter
@@ -157,15 +139,11 @@ local pluginlist = {
     lazy = false,
     build = ":TSUpdate",
     branch = "main",
-    config = function()
-      require("configs.nvim-treesitter").config()
-    end,
+    config = configure("nvim-treesitter"),
     dependencies = {
       {
         "nvim-treesitter/nvim-treesitter-context",
-        config = function()
-          require("configs.nvim-treesitter-context").config()
-        end,
+        config = configure("nvim-treesitter-context"),
       },
     },
   },
@@ -179,9 +157,7 @@ local pluginlist = {
       { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
       { "nvim-telescope/telescope-live-grep-args.nvim" },
     },
-    config = function()
-      require("configs.telescope").config()
-    end,
+    config = configure("telescope"),
   },
 
   -- vim-sandwich
@@ -194,44 +170,28 @@ local pluginlist = {
   {
     "lukas-reineke/indent-blankline.nvim",
     event = { "BufReadPost", "BufNewFile" },
-    config = function()
-      require("configs.indent-blankline").config()
-    end,
+    config = configure("indent-blankline"),
   },
 
   --completion
   {
     "saghen/blink.cmp",
     version = "1.*",
-    config = function()
-      require("configs.blink-cmp").config()
-    end,
+    config = configure("blink-cmp"),
   },
 
   -- autopairs
   {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
-    config = function()
-      require("configs.nvim-autopairs").config()
-    end,
+    config = configure("nvim-autopairs"),
   },
 
   -- docstring
   {
     "danymat/neogen",
-    keys = {
-      {
-        "<leader>cd",
-        function()
-          require("neogen").generate()
-        end,
-        desc = "generate docstring",
-      },
-    },
-    config = function()
-      require("neogen").setup({ snippet_engine = "nvim" })
-    end,
+    keys = require("configs.neogen").keys,
+    config = configure("neogen"),
     dependencies = {
       { "nvim-treesitter/nvim-treesitter" },
     },
@@ -241,9 +201,7 @@ local pluginlist = {
   {
     "mfussenegger/nvim-lint",
     event = { "BufReadPost", "BufNewFile" },
-    config = function()
-      require("configs.nvim-lint").config()
-    end,
+    config = configure("nvim-lint"),
   },
 
   --formater
@@ -251,19 +209,13 @@ local pluginlist = {
     "stevearc/conform.nvim",
     event = { "BufWritePre" },
     cmd = { "ConformInfo" },
-    config = function()
-      require("configs.conform").config()
-    end,
+    config = configure("conform"),
   },
 
   {
     "brianhuster/live-preview.nvim",
     cmd = { "LivePreview" },
-    config = function()
-      require("livepreview.config").set({
-        picker = "telescope",
-      })
-    end,
+    config = configure("live-preview"),
   },
 }
 return pluginlist
