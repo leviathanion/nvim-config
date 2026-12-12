@@ -2,6 +2,7 @@ vim.o.termguicolors = true
 vim.o.completeopt = { "menu", "menuone", "noselect" }
 vim.o.pumheight = 10
 vim.o.scrolloff = 8
+vim.o.scrolloffpad = 1
 vim.o.sidescrolloff = 8
 
 vim.o.tabstop = 4
