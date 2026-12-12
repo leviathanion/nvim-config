@@ -67,12 +67,14 @@ end
 
 local function start_jdtls(dispatchers, config)
   local cwd = config.cmd_cwd or config.root_dir
-  local data_dir = vim.fs.joinpath(vim.fn.stdpath("cache"), "jdtls", "workspace")
+  -- 无根工作区也要独占子目录，避免 JdtWipeDataAndRestart 删除所有项目缓存。
+  local workspace_id = "_standalone"
   if config.root_dir then
     local root = vim.uv.fs_realpath(config.root_dir) or vim.fn.fnamemodify(config.root_dir, ":p")
     -- 完整根路径区分同名项目；真实路径让符号链接入口共用同一工作区。
-    data_dir = vim.fs.joinpath(data_dir, vim.fn.sha256(vim.fs.normalize(root)))
+    workspace_id = vim.fn.sha256(vim.fs.normalize(root))
   end
+  local data_dir = vim.fs.joinpath(vim.fn.stdpath("cache"), "jdtls", "workspace", workspace_id)
 
   local cmd = { "jdtls", "-data", data_dir }
   local server_home = normalize_home(environment(config, "JDTLS_JAVA_HOME"))
