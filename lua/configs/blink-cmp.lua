@@ -32,6 +32,13 @@ function M.config()
     sources = {
       default = { 'lsp', 'buffer', 'snippets', 'path', 'omni' },
       providers = {
+        omni = {
+          -- Blink 1.x 只接受字符串形式的 omnifunc；LSP 补全由 lsp 源提供。
+          enabled = function()
+            local fn = vim.bo.omnifunc
+            return type(fn) == 'string' and fn ~= '' and fn ~= 'v:lua.vim.lsp.omnifunc'
+          end,
+        },
         cmdline = {
           min_keyword_length = function(ctx)
             if ctx.mode == 'cmdline' and not ctx.line:find('%s') then
