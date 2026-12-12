@@ -44,9 +44,7 @@ autocmd({ "BufWritePost", "InsertLeave" }, {
 
 autocmd("BufEnter", {
   group = general_group,
-  callback = function()
-    vim.opt.formatoptions = vim.opt.formatoptions - "o" + "r"
-  end,
+  command = "setlocal formatoptions-=o formatoptions+=r",
 })
 
 local has_fcitx = vim.fn.executable("fcitx5-remote") == 1
