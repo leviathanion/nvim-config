@@ -43,8 +43,7 @@ local function replacement(win, bufnr)
 end
 
 --- 删除 buffer，窗口布局保持不变。
---- 已修改且未保存的 buffer 会被拒绝：与 :bdelete 一样不静默丢改动，但不用 confirm 弹窗
----（cmdheight=0 + noice 的场景下弹窗体验更差）。
+--- 有未保存的修改时只提示，不弹窗或丢弃修改。
 ---@param bufnr integer|nil 目标 buffer，缺省为当前 buffer
 function M.delete(bufnr)
   bufnr = (bufnr == nil or bufnr == 0) and vim.api.nvim_get_current_buf() or bufnr

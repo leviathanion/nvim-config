@@ -82,19 +82,6 @@ local pluginlist = {
     end,
   },
 
-  -- Noice is intentionally limited to command-line presentation. Messages,
-  -- notifications, completion, and LSP UI are owned by dedicated components.
-  {
-    "folke/noice.nvim",
-    event = "VeryLazy",
-    dependencies = {
-      "MunifTanjim/nui.nvim",
-    },
-    config = function()
-      require("configs.noice").config()
-    end,
-  },
-
   -- Explicit notifications; ordinary messages stay in Neovim's native UI.
   {
     "rcarriga/nvim-notify",
