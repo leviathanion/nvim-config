@@ -64,14 +64,6 @@ function M.config()
     vim.notify(message, vim.log.levels.WARN)
   end
 
-  local function set_indent(buf)
-    vim.api.nvim_set_option_value(
-      "indentexpr",
-      "v:lua.require'nvim-treesitter'.indentexpr()",
-      { buf = buf }
-    )
-  end
-
   local function start_features(buf, lang)
     if not vim.api.nvim_buf_is_valid(buf)
       or not vim.api.nvim_buf_is_loaded(buf)
@@ -93,7 +85,7 @@ function M.config()
 
     local ok_query, query = pcall(vim.treesitter.query.get, lang, "indents")
     if ok_query and query then
-      set_indent(buf)
+      vim.bo[buf].indentexpr = treesitter.indentexpr
     end
     return true
   end
