@@ -52,14 +52,14 @@ end, "recent files")
 nmap("<leader>fb", function()
   require("telescope.builtin").buffers()
 end, "buffers")
+
 nmap("<leader>fm", function()
-  require("telescope.builtin").lsp_dynamic_workspace_symbols()
-end, "搜索项目符号")
+  require("configs.telescope").workspace_symbols()
+end, "搜索工作区符号")
 nmap("<leader>fc", function()
-  require("telescope.builtin").lsp_dynamic_workspace_symbols({
-    symbols = { "class", "interface", "enum" },
-  })
-end, "搜索项目类型")
+  require("configs.telescope").workspace_symbols(true)
+end, "搜索工作区类型")
+
 nmap("<leader>fn", function()
   require("telescope").extensions.notify.notify()
 end, "notify history")

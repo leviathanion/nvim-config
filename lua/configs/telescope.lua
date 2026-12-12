@@ -1,5 +1,20 @@
 local M = {}
 
+M.symbol_types = { "class", "interface", "enum", "struct" }
+
+function M.workspace_symbols(types_only)
+    local ok, builtin = pcall(require, "telescope.builtin")
+    if not ok then
+        vim.notify("没有找到 telescope", vim.log.levels.ERROR)
+        return
+    end
+    if #vim.lsp.get_clients({ bufnr = 0, method = "workspace/symbol" }) == 0 then
+        vim.notify("当前缓冲区没有支持工作区符号搜索的语言服务器", vim.log.levels.INFO)
+        return
+    end
+    builtin.lsp_dynamic_workspace_symbols({ symbols = types_only and M.symbol_types or nil })
+end
+
 function M.project_root()
     local cwd = vim.fn.getcwd()
     local bufnr = vim.api.nvim_get_current_buf()
