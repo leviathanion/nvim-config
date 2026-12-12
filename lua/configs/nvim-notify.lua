@@ -1,5 +1,11 @@
 local M = {}
 function M.config()
+  local ok, notify = pcall(require, "notify")
+  if not ok then
+    vim.notify("没有找到 notify", vim.log.levels.ERROR)
+    return
+  end
+
   local notify_opts = {
     -- 最大宽度
     max_width = 50,
@@ -12,14 +18,8 @@ function M.config()
     notify_opts.background_colour = "#ffffff"
   end
 
-  local status, _ = pcall(require, "notify")
-  if not status then
-    vim.notify("没有找到 notify")
-    return
-  end
-  vim.notify = require("notify")
-
-  vim.notify.setup(notify_opts)
+  notify.setup(notify_opts)
+  vim.notify = notify
 
   local notify_keymaps = vim.api.nvim_create_augroup("notifyWindowKeymaps", { clear = true })
   vim.api.nvim_create_autocmd("FileType", {
@@ -27,7 +27,7 @@ function M.config()
     pattern = "notify",
     callback = function(args)
       vim.keymap.set("n", "q", "<Cmd>close<CR>", {
-        buffer = args.buf,
+        buf = args.buf,
         silent = true,
         desc = "关闭通知窗口",
       })
